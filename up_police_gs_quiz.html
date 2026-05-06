@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UP Police Constable 2025 | जीत सीरीज GS Practice Set 04</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1a237e;
+    --accent: #f44336;
+    --gold: #ffc107;
+    --green: #2e7d32;
+    --light-green: #e8f5e9;
+    --light-red: #ffebee;
+    --bg: #f0f4ff;
+    --card: #ffffff;
+    --text: #1a1a2e;
+    --muted: #5c6bc0;
+    --border: #c5cae9;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0d0d47 0%, #1a237e 50%, #311b92 100%);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .badge {
+    background: var(--accent);
+    color: white;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+  }
+  .header h1 {
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .header h1 span {
+    color: var(--gold);
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+  }
+  .timer-box {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 10px;
+    padding: 8px 14px;
+    text-align: center;
+    color: white;
+    min-width: 70px;
+  }
+  .timer-box .time {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+  .timer-box small { font-size: 9px; opacity: 0.7; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* PROGRESS BAR */
+  .progress-section {
+    background: #e8eaf6;
+    padding: 10px 20px;
+    border-bottom: 2px solid var(--border);
+  }
+  .progress-section .inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .progress-bar {
+    height: 8px;
+    background: #c5cae9;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #1a237e, #5c6bc0);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .stat-pill {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .stat-pill.correct { background: #c8e6c9; color: #1b5e20; }
+  .stat-pill.wrong { background: #ffcdd2; color: #b71c1c; }
+  .stat-pill.skipped { background: #fff9c4; color: #f57f17; }
+  .stat-pill .dot { width: 7px; height: 7px; border-radius: 50%; }
+  .stat-pill.correct .dot { background: #2e7d32; }
+  .stat-pill.wrong .dot { background: #c62828; }
+  .stat-pill.skipped .dot { background: #f9a825; }
+
+  /* MAIN */
+  .main { max-width: 900px; margin: 0 auto; padding: 20px 16px 100px; }
+
+  /* QUESTION CARD */
+  .question-card {
+    background: var(--card);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 24px rgba(26,35,126,0.08);
+    overflow: hidden;
+    animation: slideIn 0.3s ease;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-header {
+    background: linear-gradient(135deg, #1a237e, #283593);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .q-num {
+    background: var(--gold);
+    color: #000;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .q-text {
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  /* OPTIONS */
+  .options { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    font-weight: 500;
+    background: #fafbff;
+    position: relative;
+    overflow: hidden;
+  }
+  .option:hover:not(.disabled) {
+    border-color: var(--primary);
+    background: #ede7f6;
+    transform: translateX(3px);
+  }
+  .option.selected {
+    border-color: var(--primary);
+    background: #e8eaf6;
+  }
+  .option.correct {
+    border-color: #2e7d32;
+    background: #e8f5e9;
+    animation: correctPulse 0.4s ease;
+  }
+  .option.wrong {
+    border-color: #c62828;
+    background: #ffebee;
+    animation: shake 0.3s ease;
+  }
+  @keyframes correctPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+  }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+  .option-letter {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #e8eaf6;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .option.correct .option-letter { background: #2e7d32; color: white; }
+  .option.wrong .option-letter { background: #c62828; color: white; }
+  .option.selected:not(.correct):not(.wrong) .option-letter { background: var(--primary); color: white; }
+  .option-icon {
+    margin-left: auto;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  /* EXPLANATION */
+  .explanation {
+    margin: 0 16px 16px;
+    padding: 14px 16px;
+    background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+    border: 1px solid #a5d6a7;
+    border-radius: 12px;
+    border-left: 4px solid #2e7d32;
+    font-size: 13px;
+    color: #1b5e20;
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+  .explanation.show { display: block; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .explanation .exp-title {
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #1b5e20;
+  }
+
+  /* ACTION BUTTONS */
+  .action-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: white;
+    border-top: 2px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    z-index: 99;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+  }
+  .btn {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-skip {
+    background: #fff3e0;
+    color: #e65100;
+    border: 2px solid #ffcc80;
+  }
+  .btn-skip:hover { background: #ffe0b2; }
+  .btn-next {
+    background: linear-gradient(135deg, #1a237e, #311b92);
+    color: white;
+    flex: 1;
+    max-width: 280px;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(26,35,126,0.3);
+  }
+  .btn-next:hover { opacity: 0.92; transform: translateY(-1px); }
+  .btn-next:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  /* RESULT SCREEN */
+  .result-screen {
+    display: none;
+    text-align: center;
+    padding: 30px 20px;
+  }
+  .result-screen.show { display: block; }
+  .result-emoji { font-size: 80px; margin-bottom: 10px; animation: bounce 0.6s ease; }
+  @keyframes bounce {
+    0% { transform: scale(0); }
+    60% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+  .result-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  .score-circle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1a237e, #5c6bc0);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto;
+    box-shadow: 0 8px 30px rgba(26,35,126,0.3);
+  }
+  .score-circle .score-num {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .score-circle .score-total { color: rgba(255,255,255,0.7); font-size: 13px; }
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .result-stat {
+    background: white;
+    border-radius: 14px;
+    padding: 16px 10px;
+    border: 2px solid var(--border);
+  }
+  .result-stat .stat-num { font-size: 28px; font-weight: 800; }
+  .result-stat .stat-label { font-size: 11px; color: #666; margin-top: 2px; }
+  .result-stat.c .stat-num { color: #2e7d32; }
+  .result-stat.w .stat-num { color: #c62828; }
+  .result-stat.s .stat-num { color: #f57f17; }
+  .btn-restart {
+    background: linear-gradient(135deg, #1a237e, #311b92);
+    color: white;
+    padding: 14px 40px;
+    border: none;
+    border-radius: 14px;
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 4px 20px rgba(26,35,126,0.3);
+  }
+
+  /* QUESTION PALETTE (mini nav) */
+  .palette {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    padding: 14px;
+    margin-top: 16px;
+  }
+  .palette-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .palette-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pal-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+    background: #f5f5f5;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: #555;
+  }
+  .pal-btn.active { border-color: var(--primary); background: #e8eaf6; color: var(--primary); }
+  .pal-btn.answered-c { border-color: #2e7d32; background: #c8e6c9; color: #1b5e20; }
+  .pal-btn.answered-w { border-color: #c62828; background: #ffcdd2; color: #b71c1c; }
+  .pal-btn.skipped { border-color: #f9a825; background: #fff9c4; color: #f57f17; }
+  .pal-btn:hover { transform: scale(1.08); }
+
+  @media (max-width: 480px) {
+    .q-text { font-size: 14px; }
+    .option { font-size: 13px; padding: 11px 13px; }
+    .header h1 { font-size: 13px; }
+    .result-grid { grid-template-columns: repeat(3,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-logo">
+      <div>
+        <div class="badge">जीत सीरीज</div>
+        <h1>UP Police Constable 2025 <span>GS PRACTICE SET 04</span></h1>
+      </div>
+    </div>
+    <div class="timer-box">
+      <span class="time" id="timer">38:00</span>
+      <small>समय</small>
+    </div>
+  </div>
+</div>
+
+<div class="progress-section">
+  <div class="inner">
+    <div class="progress-info">
+      <span>प्रश्न <span id="cur-q">1</span> / 38</span>
+      <span id="pct">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="stats-bar">
+      <div class="stat-pill correct"><div class="dot"></div><span id="correct-count">0</span> सही</div>
+      <div class="stat-pill wrong"><div class="dot"></div><span id="wrong-count">0</span> गलत</div>
+      <div class="stat-pill skipped"><div class="dot"></div><span id="skip-count">0</span> छोड़े</div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div id="quiz-area">
+    <div class="question-card" id="q-card">
+      <div class="q-header">
+        <div class="q-num" id="q-num">1</div>
+        <div class="q-text" id="q-text"></div>
+      </div>
+      <div class="options" id="options-container"></div>
+      <div class="explanation" id="explanation">
+        <div class="exp-title">💡 सही उत्तर की व्याख्या</div>
+        <div id="exp-text"></div>
+      </div>
+    </div>
+
+    <div class="palette">
+      <div class="palette-title">📋 प्रश्न नेविगेशन</div>
+      <div class="palette-grid" id="palette-grid"></div>
+    </div>
+  </div>
+
+  <div class="result-screen" id="result-screen">
+    <div class="result-emoji" id="res-emoji">🎉</div>
+    <div class="result-title" id="res-title">शानदार प्रदर्शन!</div>
+    <div style="color:#555; font-size:13px; margin-bottom:6px;">UP Police Constable GS Practice Set 04</div>
+    <div class="score-circle">
+      <div class="score-num" id="res-score">0</div>
+      <div class="score-total">/ 38</div>
+    </div>
+    <div class="result-grid">
+      <div class="result-stat c">
+        <div class="stat-num" id="res-correct">0</div>
+        <div class="stat-label">✅ सही</div>
+      </div>
+      <div class="result-stat w">
+        <div class="stat-num" id="res-wrong">0</div>
+        <div class="stat-label">❌ गलत</div>
+      </div>
+      <div class="result-stat s">
+        <div class="stat-num" id="res-skip">0</div>
+        <div class="stat-label">⏭️ छोड़े</div>
+      </div>
+    </div>
+    <div style="background:#f5f5f5; border-radius:12px; padding:14px; margin-bottom:16px; font-size:13px; color:#444;">
+      <strong>अर्जित अंक:</strong> <span id="res-marks" style="color:#1a237e; font-weight:800;"></span>
+    </div>
+    <button class="btn-restart" onclick="restartQuiz()">🔄 फिर से शुरू करें</button>
+  </div>
+</div>
+
+<div class="action-bar" id="action-bar">
+  <button class="btn btn-skip" onclick="skipQuestion()">⏭️ छोड़ें</button>
+  <button class="btn btn-next" id="btn-next" onclick="nextQuestion()" disabled>अगला प्रश्न →</button>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "भारतीय संविधान में कानून बनाने की निर्धारित प्रक्रिया काफी हद तक _____ के संविधान द्वारा प्रभावित है।",
+    opts: ["दक्षिण अफ्रीका", "जर्मनी", "जापान", "संयुक्त राज्य अमेरिका"],
+    ans: 2,
+    exp: "भारत में कानून बनाने की प्रक्रिया दक्षिण अफ्रीका के संविधान से प्रभावित है। दक्षिण अफ्रीका से संविधान संशोधन और राज्यसभा में सदस्यों के निर्वाचन की प्रक्रिया ली गई है।"
+  },
+  {
+    q: "भारतीय संविधान में किस अनुसूची में नगर निकायों से संबंधित प्रावधान हैं?",
+    opts: ["12वीं अनुसूची", "9वीं अनुसूची", "11वीं अनुसूची", "10वीं अनुसूची"],
+    ans: 0,
+    exp: "12वीं अनुसूची में नगर निकायों (Municipal Bodies) से संबंधित प्रावधान हैं। इसे 74वें संविधान संशोधन 1992 द्वारा जोड़ा गया और 1993 में लागू किया गया।"
+  },
+  {
+    q: "प्रस्तावना को 'संविधान की राजनीतिक कुंडली' के रूप में किसने वर्णित किया था?",
+    opts: ["के.एम. मुंशी", "एन. माधव राव", "डॉ. बी.आर. अम्बेडकर", "अल्लादी कृष्णस्वामी अय्यर"],
+    ans: 0,
+    exp: "के.एम. मुंशी ने प्रस्तावना को 'संविधान की राजनीतिक कुंडली' कहा था। ठाकुर दास भार्गव ने इसे 'संविधान की आत्मा' कहा था।"
+  },
+  {
+    q: "बुद्ध ने अपना पहला उपदेश कहाँ दिया था?",
+    opts: ["सारनाथ", "बोधगया", "लुम्बिनी", "कुशीनगर"],
+    ans: 0,
+    exp: "गौतम बुद्ध ने अपना पहला उपदेश सारनाथ (वाराणसी के पास) में दिया था। बोधगया में ज्ञान प्राप्ति हुई, लुम्बिनी जन्म स्थान है और कुशीनगर में महापरिनिर्वाण (मृत्यु) हुई।"
+  },
+  {
+    q: "गच्छा नामक संगठन निम्नलिखित में से किस धर्म से संबंधित है?",
+    opts: ["हिंदू धर्म", "जैन धर्म", "बौद्ध धर्म", "सिख धर्म"],
+    ans: 1,
+    exp: "गच्छा जैन धर्म का संगठन है। जैन धर्म के 24वें तीर्थंकर महावीर स्वामी थे जिनका जन्म 540 ईसा पूर्व और मृत्यु 468 ईसा पूर्व हुई थी।"
+  },
+  {
+    q: "कौन-सा भारतीय राज्य चीन के साथ सीमा साझा नहीं करता है?",
+    opts: ["उत्तर प्रदेश", "हिमाचल प्रदेश", "अरुणाचल प्रदेश", "सिक्किम"],
+    ans: 0,
+    exp: "उत्तर प्रदेश चीन के साथ सीमा साझा नहीं करता। चीन के साथ सीमा साझा करने वाले राज्य: लद्दाख, हिमाचल प्रदेश, उत्तराखंड, सिक्किम और अरुणाचल प्रदेश हैं।"
+  },
+  {
+    q: "किस पर्वत को 'ब्लू माउंटेन' कहा जाता है?",
+    opts: ["नीलगिरि", "माउंट एवरेस्ट", "हिमालय", "फूजी पर्वत"],
+    ans: 0,
+    exp: "नीलगिरि पर्वत को 'ब्लू माउंटेन' कहते हैं। यह कर्नाटक, केरल और तमिलनाडु के मिलन बिंदु पर स्थित है। इसकी सबसे ऊंची चोटी डोडाबेट्टा है और यहाँ ऊटी हिल स्टेशन स्थित है।"
+  },
+  {
+    q: "हमारे सौरमंडल में किस ग्रह की वलय प्रणाली सबसे विस्तृत है?",
+    opts: ["शनि", "नेपच्यून", "यूरेनस", "बृहस्पति"],
+    ans: 0,
+    exp: "शनि (Saturn) की वलय प्रणाली सबसे विस्तृत है। शनि सबसे बड़ा उपग्रह टाइटन है, नीला ग्रह पृथ्वी है, भोर का तारा और सांझ का तारा दोनों शुक्र हैं, लाल ग्रह मंगल है।"
+  },
+  {
+    q: "निम्नलिखित में से कौन-सी नदी यमुना नदी की सहायक नदी नहीं है?",
+    opts: ["केन", "बेतवा", "चंबल", "कल्याणी"],
+    ans: 3,
+    exp: "कल्याणी नदी यमुना की सहायक नदी नहीं है। यमुना की प्रमुख सहायक नदियाँ: केन, बेतवा, चंबल हैं। यमुना गंगा की सबसे लंबी सहायक नदी है (1376 किमी)।"
+  },
+  {
+    q: "'लठमार होली' उत्तर प्रदेश के किस शहर में मनाया जाने वाला उत्सव है?",
+    opts: ["वृंदावन", "बरसाना", "मथुरा", "आगरा"],
+    ans: 1,
+    exp: "लठमार होली बरसाना (मथुरा के पास) में मनाई जाती है। अन्य प्रसिद्ध उत्सव: गंगा महोत्सव-वाराणसी, जन्माष्टमी-वृंदावन, ताज महोत्सव-आगरा।"
+  },
+  {
+    q: "फिरोज़ाबाद (यू.पी.) किसके लिए प्रसिद्ध है?",
+    opts: ["सूती वस्त्र उद्योग", "कांच उद्योग", "चमड़ा उद्योग", "रबड़ उद्योग"],
+    ans: 1,
+    exp: "फिरोज़ाबाद कांच उद्योग (Glass Industry) के लिए प्रसिद्ध है। ODOP (एक जिला एक उत्पाद) में कुल 75 उत्पाद शामिल हैं। कानपुर चमड़ा और सूती वस्त्र, आगरा चमड़ा उद्योग के लिए प्रसिद्ध है।"
+  },
+  {
+    q: "ट्विटर और इंस्टाग्राम जैसे सोशल मीडिया प्लेटफॉर्म पर 'वेरीफाईड अकाउंट' क्या दर्शाता है?",
+    opts: ["खाता एक सार्वजनिक व्यक्ति या संगठन से संबंधित है और प्रमाणित है", "खाते में अनुयायियों की संख्या अधिक है", "खाते का उपयोग विज्ञापन के लिए किया जाता है", "खाते का अक्सर उपयोग किया जाता है"],
+    ans: 0,
+    exp: "वेरीफाईड अकाउंट (नीला टिक) यह दर्शाता है कि खाता किसी सार्वजनिक व्यक्ति, मशहूर हस्ती या संगठन का है और प्रमाणित (Authentic) है।"
+  },
+  {
+    q: "कम्प्यूटर में एच.टी.एम.एल. (HTML) का पूर्ण रूप क्या है?",
+    opts: ["हाइपरटेक्स्ट मार्कअप लैंग्वेज", "हाईवेयर मार्कअप लैंग्वेज", "हाइपरलिंक मार्कअप लैंग्वेज", "हाई लेवल मार्कअप लैंग्वेज"],
+    ans: 0,
+    exp: "HTML = Hypertext Markup Language. अन्य: HTTP = Hyper Text Transfer Protocol, USB = Universal Serial Bus, Wi-Fi = Wireless Fidelity, URL = Uniform Resource Locator, WWW = World Wide Web."
+  },
+  {
+    q: "राष्ट्रीय मानवाधिकार आयोग (NHRC) के अध्यक्ष और सदस्यों की नियुक्ति किसके द्वारा की जाती है?",
+    opts: ["लोकसभा अध्यक्ष", "वित्त मंत्री", "राष्ट्रपति", "उप-राष्ट्रपति"],
+    ans: 2,
+    exp: "NHRC के अध्यक्ष और सदस्यों की नियुक्ति राष्ट्रपति द्वारा की जाती है। NHRC की स्थापना 12 अक्टूबर 1993 को हुई। सदस्य का कार्यकाल 3 साल या 70 वर्ष की आयु तक होता है।"
+  },
+  {
+    q: "कौन-सा संगठन 'अंधेरे को कोसने की बजाय एक मोमबत्ती जला देना बेहतर है' इस नीतिवचन में विश्वास करता है?",
+    opts: ["राष्ट्रीय मानवाधिकार आयोग (NHRC)", "ग्रीनपीस", "अंतराष्ट्रीय न्यायालय", "एमनेस्टी इंटरनेशनल"],
+    ans: 3,
+    exp: "एमनेस्टी इंटरनेशनल का यह आदर्श वाक्य है। इसकी स्थापना 1961 में पीटर बेनेसन ने की थी और इसका मुख्यालय लंदन में है।"
+  },
+  {
+    q: "जम्मू-कश्मीर का सार्वजनिक सुरक्षा अधिनियम (PSA) किस तरह से आंतरिक सुरक्षा सुनिश्चित करता है?",
+    opts: ["राज्य की सुरक्षा के लिए हानिकारक गतिविधियाँ करने वाले संदिग्ध व्यक्तियों को हिरासत में लेकर", "सामुदायिक पुलिसिंग और सहभागिता को बढ़ाकर", "संघर्षरत पक्षों के बीच संवाद और सुलह को बढ़ावा देकर", "सीमा सुरक्षा और निगरानी उपायों को मज़बूत करके"],
+    ans: 0,
+    exp: "PSA (1978) संदिग्ध व्यक्तियों को बिना मुकदमे के हिरासत में लेने का अधिकार देता है। इसे शेख अब्दुल्ला के काल में लागू किया गया था।"
+  },
+  {
+    q: "कौन-सा बल लद्दाख में काराकोरम दर्रे से अरुणाचल प्रदेश में जेलेप्ला तक भारतीय सीमाओं की रक्षा करता है?",
+    opts: ["इंडो तिब्बत सीमा पुलिस बल", "केंद्रीय रिज़र्व पुलिस बल", "सीमा सुरक्षा बल", "विशेष सुरक्षा गॉर्ड"],
+    ans: 0,
+    exp: "ITBP (Indo-Tibetan Border Police) की स्थापना 1962 में हुई, मुख्यालय नई दिल्ली में है। यह हिमालयी सीमाओं की रक्षा करती है।"
+  },
+  {
+    q: "निम्नलिखित में से, भारत में प्रत्यक्ष विदेशी निवेश (FDI) को कौन नियंत्रित करता है?",
+    opts: ["सहकारी समितियां", "भारतीय रिजर्व बैंक", "इंडियन ओवरसीज बैंक", "भारतीय स्टेट बैंक"],
+    ans: 1,
+    exp: "FDI को RBI (भारतीय रिजर्व बैंक) नियंत्रित करता है। DPIIT (उद्योग संवर्धन एवं आंतरिक व्यापार विभाग) नीति बनाता है। 2025 में UNCTAD रिपोर्ट में भारत की रैंक 15 थी।"
+  },
+  {
+    q: "निम्नलिखित में से कौन-सी फसल खरीफ की फसल नहीं है?",
+    opts: ["सोयाबीन", "मूँगफली फसल", "गेहूँ", "मक्का"],
+    ans: 2,
+    exp: "गेहूँ रबी फसल है (बुवाई अक्टूबर-नवंबर, कटाई मार्च-अप्रैल)। खरीफ फसलें: धान, कपास, गन्ना, मक्का, सोयाबीन, मूँगफली (बुवाई जून-जुलाई, कटाई अक्टूबर-नवंबर)।"
+  },
+  {
+    q: "भरतपुर राष्ट्रीय उद्यान निम्नलिखित राष्ट्रीय उद्यानों में से किसका पूर्व नाम है?",
+    opts: ["पेंच राष्ट्रीय उद्यान", "काजीरंगा राष्ट्रीय उद्यान", "रणथंभौर राष्ट्रीय उद्यान", "केवलादेव राष्ट्रीय उद्यान"],
+    ans: 3,
+    exp: "केवलादेव राष्ट्रीय उद्यान (राजस्थान) का पूर्व नाम भरतपुर राष्ट्रीय उद्यान है। पेंच - म.प्र., काजीरंगा - असम, रणथंभौर - राजस्थान में हैं।"
+  },
+  {
+    q: "विश्व जल दिवस कब मनाया जाता है?",
+    opts: ["26 मार्च", "20 मार्च", "22 मार्च", "24 मार्च"],
+    ans: 2,
+    exp: "विश्व जल दिवस 22 मार्च को मनाया जाता है। अन्य: विश्व वन्यजीव दिवस - 3 मार्च, अंतरराष्ट्रीय महिला दिवस - 8 मार्च, पाई दिवस - 14 मार्च, विश्व उपभोक्ता दिवस - 15 मार्च।"
+  },
+  {
+    q: "भारत रत्न प्राप्तकर्ता का नाम बताइए जो एक समाज सुधारक और शिक्षक थे और महिलाओं के उत्थान में महत्वपूर्ण भूमिका निभाई।",
+    opts: ["बिधान चंद्र रॉय", "एम. विश्वेश्वरय्या", "गोविंद बल्लभ पंत", "धोंडो केशव कर्वे"],
+    ans: 3,
+    exp: "धोंडो केशव कर्वे को उनके 100वें जन्मदिन पर भारत रत्न दिया गया। वे महिला शिक्षा के प्रबल समर्थक थे। गोविंद बल्लभ पंत UP के पहले मुख्यमंत्री थे।"
+  },
+  {
+    q: "जर्मनी की राजधानी कौन-सी है?",
+    opts: ["मैड्रिड", "अबुजा", "बर्लिन", "कैनबरा"],
+    ans: 2,
+    exp: "जर्मनी की राजधानी बर्लिन है। मैड्रिड - स्पेन, अबुजा - नाइजीरिया, कैनबरा - ऑस्ट्रेलिया, पेरिस - फ्रांस, मास्को - रूस, स्टॉकहोम - स्वीडन।"
+  },
+  {
+    q: "उत्तर प्रदेश अग्निशमन सेवा वर्तमान में किसके अधीन कार्य करती है?",
+    opts: ["उत्तर प्रदेश MSME मंत्रालय", "उत्तर प्रदेश पुलिस", "केंद्रीय गृह मंत्रालय", "केंद्रीय रक्षा मंत्रालय"],
+    ans: 1,
+    exp: "UP अग्निशमन सेवा UP पुलिस के अधीन कार्य करती है। UP में: जिले-75, कुल Training Centre-11, कुल जोन-08, रेंज-18।"
+  },
+  {
+    q: "संयुक्त राज्य अमेरिका का राष्ट्रीय खेल है?",
+    opts: ["फुटबाल", "रग्बी", "वालीबाल", "बेसबाल"],
+    ans: 3,
+    exp: "USA का राष्ट्रीय खेल बेसबाल है। भारत का कोई आधिकारिक राष्ट्रीय खेल नहीं है। फ्रांस, ब्राजील - फुटबाल, नेपाल, श्रीलंका - वालीबाल, भूटान - तीरंदाजी।"
+  },
+  {
+    q: "'इंडिया विन्स फ्रीडम' किसकी आत्मकथा है?",
+    opts: ["राजेंद्र प्रसाद", "सुभाष चंद्र बोस", "एल. के. आडवाणी", "अबुल कलाम आजाद"],
+    ans: 3,
+    exp: "'India Wins Freedom' अबुल कलाम आजाद की आत्मकथा है। अन्य: राजेंद्र प्रसाद - 'India Divided', सुभाष चंद्र बोस - 'The Indian Struggle', L.K. Advani - 'My Country, My Life'।"
+  },
+  {
+    q: "न्यूनतम _____ वर्ष की सेवा वाला एक पुलिस कर्मी हर साल स्वतंत्रता दिवस और गणतंत्र दिवस पर सराहनीय सेवा के लिए पुलिस पदक के लिए पात्र है।",
+    opts: ["13", "18", "10", "12"],
+    ans: 1,
+    exp: "न्यूनतम 18 वर्ष की सेवा पर पुलिस कर्मी 'Police Medal for Meritorious Service' के लिए पात्र होता है।"
+  },
+  {
+    q: "किसी देश की शहरी क्षेत्रों में रहने वाली आनुपातिक जनसंख्या में वृद्धि को क्या कहा जाता है?",
+    opts: ["ग्राम्यीकरण", "अनियोजित विकास", "औपनिवेशीकरण", "शहरीकरण"],
+    ans: 3,
+    exp: "शहरीकरण (Urbanization) - शहरी जनसंख्या में वृद्धि। जनगणना 2011 के अनुसार: सबसे ज्यादा शहरी जनसंख्या (प्रतिशत) - गोवा, सबसे कम शहरी जनसंख्या - हिमाचल प्रदेश।"
+  },
+  {
+    q: "कौन-सा अंतराष्ट्रीय समझौता ओज़ोन परत के क्षरण के लिए जिम्मेदार पदार्थों के उत्पादन को समाप्त करके ओज़ोन परत का संरक्षण करने पर केंद्रित है?",
+    opts: ["क्योटो प्रोटोकॉल", "जिनेवा कन्वेंशन", "पेरिस समझौता", "मॉन्ट्रियल प्रोटोकॉल"],
+    ans: 3,
+    exp: "मॉन्ट्रियल प्रोटोकॉल (16 सितंबर 1987) ओजोन परत की सुरक्षा के लिए है। क्योटो प्रोटोकॉल - ग्रीनहाउस गैस, पेरिस समझौता - जलवायु परिवर्तन।"
+  },
+  {
+    q: "2017 में भारतीय महिला बैंक का विलयन किस बैंक के साथ किया गया था?",
+    opts: ["पंजाब नेशनल बैंक", "भारतीय स्टेट बैंक", "केनरा बैंक", "बैंक ऑफ़ इंडिया"],
+    ans: 1,
+    exp: "भारतीय महिला बैंक (2013 में शुरू) का 2017 में SBI में विलय हुआ। SBI का पुराना नाम Imperial Bank था, 1 जुलाई 1955 को राष्ट्रीयकरण। मुख्यालय - मुंबई।"
+  },
+  {
+    q: "कर प्रणाली के तहत अघोषित आय की चोरी करने वालों की जाँच के लिए विमुद्रीकरण के तुरन्त बाद कौन-सा अभियान शुरू किया गया था?",
+    opts: ["स्वच्छ धन अभियान", "हरित धन अभियान", "काला धन अभियान", "विदेशी लघु अवधि धन अभियान"],
+    ans: 0,
+    exp: "स्वच्छ धन अभियान (Clean Money Campaign) 2017 में शुरू किया गया। यह आयकर विभाग द्वारा चलाया गया था।"
+  },
+  {
+    q: "निम्नलिखित में से कौन-सा GST का एक प्रकार नहीं है?",
+    opts: ["SGST", "QGST", "CGST", "IGST"],
+    ans: 1,
+    exp: "QGST कोई प्रकार नहीं है। GST के प्रकार: SGST (State), CGST (Central), IGST (Integrated), UTGST (Union Territory). GSTIN = Goods and Services Tax Identification Number (15 अंकों का)।"
+  },
+  {
+    q: "भारत का सिलिकॉन वैली किसे कहा जाता है?",
+    opts: ["नई दिल्ली", "चेन्नई", "बेंगलुरु", "हैदराबाद"],
+    ans: 2,
+    exp: "बेंगलुरु को 'भारत का सिलिकॉन वैली' कहते हैं। अन्य: पूर्व का रोम - मंगलोर, पूर्व का वेनिस - कोच्चि (अरब सागर की रानी भी)।"
+  },
+  {
+    q: "राष्ट्रीय हरित अधिकरण किस वर्ष स्थापित किया गया था?",
+    opts: ["2010", "2015", "2005", "2020"],
+    ans: 0,
+    exp: "राष्ट्रीय हरित अधिकरण (National Green Tribunal - NGT) 2010 में स्थापित किया गया। इसका मुख्यालय नई दिल्ली में है।"
+  },
+  {
+    q: "भारत और पाकिस्तान के बीच कितनी सीमा पार ट्रेन चलती है?",
+    opts: ["4", "1", "2", "3"],
+    ans: 2,
+    exp: "भारत-पाकिस्तान के बीच 2 ट्रेनें थीं: समझौता एक्सप्रेस और थार एक्सप्रेस (अभी निलंबित हैं)। भारत-बांग्लादेश के बीच 3 ट्रेनें: मैत्री, मिताली, बंधन।"
+  },
+  {
+    q: "निम्न में से कोशिकाओं का कौन-सा भाग पशु कोशिकाओं में नहीं होता?",
+    opts: ["केंद्रक", "कोशिकाद्रव्य", "कोशिका भित्ति", "कोशिका झिल्ली"],
+    ans: 2,
+    exp: "कोशिका भित्ति (Cell Wall) पशु कोशिकाओं में नहीं होती, यह केवल पादप कोशिकाओं में होती है। इसकी खोज रॉबर्ट ब्राउन ने की थी।"
+  },
+  {
+    q: "इनमें से सबसे हल्की धातु की पहचान करें।",
+    opts: ["कोबाल्ट", "आयरन", "लीथियम", "तांबा"],
+    ans: 2,
+    exp: "लीथियम सबसे हल्की धातु है। सबसे हल्की अधातु - हाइड्रोजन, सबसे भारी तत्व - ओस्मियम।"
+  },
+  {
+    q: "हाल ही में किसे भारतीय प्रतिभूति और विनिमय बोर्ड (SEBI) का पूर्णकालिक सदस्य नियुक्त किया गया है?",
+    opts: ["केतन शाह", "पार्थनिल घोष", "के. वेंकट रमना मूर्ति", "इनमें से कोई नहीं"],
+    ans: 2,
+    exp: "के. वेंकट रमना मूर्ति को SEBI का पूर्णकालिक सदस्य नियुक्त किया गया। SEBI के वर्तमान अध्यक्ष तुहिन कांत पांडेय हैं। SEBI की पहली महिला अध्यक्ष माधवी पुरी बुच थीं।"
+  }
+];
+
+let currentQ = 0;
+let userAnswers = new Array(questions.length).fill(-1); // -1 = unanswered, -2 = skipped
+let answered = false;
+let timerInterval;
+let secondsLeft = 38 * 60;
+
+function initPalette() {
+  const grid = document.getElementById('palette-grid');
+  grid.innerHTML = '';
+  questions.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.className = 'pal-btn' + (i === currentQ ? ' active' : '');
+    b.textContent = i + 1;
+    b.onclick = () => goToQuestion(i);
+    b.id = 'pal-' + i;
+    grid.appendChild(b);
+  });
+}
+
+function updatePalette() {
+  questions.forEach((_, i) => {
+    const btn = document.getElementById('pal-' + i);
+    if (!btn) return;
+    btn.className = 'pal-btn';
+    if (i === currentQ) btn.classList.add('active');
+    if (userAnswers[i] === -2) btn.classList.add('skipped');
+    else if (userAnswers[i] >= 0) {
+      btn.classList.add(userAnswers[i] === questions[i].ans ? 'answered-c' : 'answered-w');
+    }
+  });
+}
+
+function goToQuestion(idx) {
+  currentQ = idx;
+  loadQuestion();
+}
+
+function loadQuestion() {
+  answered = false;
+  const q = questions[currentQ];
+  document.getElementById('q-num').textContent = currentQ + 1;
+  document.getElementById('cur-q').textContent = currentQ + 1;
+  document.getElementById('q-text').textContent = q.q;
+
+  const optCont = document.getElementById('options-container');
+  optCont.innerHTML = '';
+  const labels = ['अ', 'ब', 'स', 'द'];
+
+  q.opts.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'option';
+    div.innerHTML = `<span class="option-letter">${labels[i]}</span><span>${opt}</span><span class="option-icon"></span>`;
+
+    // If already answered
+    if (userAnswers[currentQ] >= 0) {
+      answered = true;
+      div.classList.add('disabled');
+      if (i === q.ans) { div.classList.add('correct'); div.querySelector('.option-icon').textContent = '✅'; }
+      if (i === userAnswers[currentQ] && i !== q.ans) { div.classList.add('wrong'); div.querySelector('.option-icon').textContent = '❌'; }
+    } else {
+      div.onclick = () => selectOption(div, i);
+    }
+    optCont.appendChild(div);
+  });
+
+  const exp = document.getElementById('explanation');
+  const expTxt = document.getElementById('exp-text');
+  if (userAnswers[currentQ] >= 0) {
+    expTxt.textContent = q.exp;
+    exp.classList.add('show');
+    document.getElementById('btn-next').disabled = false;
+  } else {
+    exp.classList.remove('show');
+    document.getElementById('btn-next').disabled = true;
+  }
+
+  updateProgress();
+  updatePalette();
+  document.getElementById('q-card').style.animation = 'none';
+  void document.getElementById('q-card').offsetWidth;
+  document.getElementById('q-card').style.animation = 'slideIn 0.3s ease';
+}
+
+function selectOption(div, idx) {
+  if (answered) return;
+  answered = true;
+  const q = questions[currentQ];
+  userAnswers[currentQ] = idx;
+
+  document.querySelectorAll('.option').forEach(o => o.classList.add('disabled'));
+  document.querySelectorAll('.option').forEach((o, i) => {
+    const icon = o.querySelector('.option-icon');
+    if (i === q.ans) { o.classList.add('correct'); icon.textContent = '✅'; }
+    if (i === idx && idx !== q.ans) { o.classList.add('wrong'); icon.textContent = '❌'; }
+  });
+
+  const exp = document.getElementById('explanation');
+  document.getElementById('exp-text').textContent = q.exp;
+  exp.classList.add('show');
+  document.getElementById('btn-next').disabled = false;
+  updateProgress();
+  updatePalette();
+}
+
+function skipQuestion() {
+  if (userAnswers[currentQ] === -1) userAnswers[currentQ] = -2;
+  if (currentQ < questions.length - 1) {
+    currentQ++;
+    loadQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function nextQuestion() {
+  if (currentQ < questions.length - 1) {
+    currentQ++;
+    loadQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function updateProgress() {
+  const pct = Math.round((currentQ / questions.length) * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('pct').textContent = pct + '%';
+
+  let correct = 0, wrong = 0, skipped = 0;
+  userAnswers.forEach((a, i) => {
+    if (a === -2) skipped++;
+    else if (a >= 0) {
+      if (a === questions[i].ans) correct++;
+      else wrong++;
+    }
+  });
+  document.getElementById('correct-count').textContent = correct;
+  document.getElementById('wrong-count').textContent = wrong;
+  document.getElementById('skip-count').textContent = skipped;
+}
+
+function showResult() {
+  clearInterval(timerInterval);
+  document.getElementById('quiz-area').style.display = 'none';
+  document.getElementById('action-bar').style.display = 'none';
+  const rs = document.getElementById('result-screen');
+  rs.classList.add('show');
+
+  let correct = 0, wrong = 0, skipped = 0;
+  userAnswers.forEach((a, i) => {
+    if (a === -2) skipped++;
+    else if (a >= 0) {
+      if (a === questions[i].ans) correct++;
+      else wrong++;
+    }
+  });
+
+  const score = correct;
+  const pct = Math.round((correct / questions.length) * 100);
+  const marks = (correct * 2) - (wrong * 0.5);
+
+  document.getElementById('res-score').textContent = score;
+  document.getElementById('res-correct').textContent = correct;
+  document.getElementById('res-wrong').textContent = wrong;
+  document.getElementById('res-skip').textContent = skipped;
+  document.getElementById('res-marks').textContent = `${marks.toFixed(1)} अंक (सही × 2 − गलत × 0.5)`;
+
+  let emoji = '😐', title = 'अच्छा प्रयास!';
+  if (pct >= 80) { emoji = '🏆'; title = 'शानदार प्रदर्शन!'; }
+  else if (pct >= 60) { emoji = '🎯'; title = 'बढ़िया प्रदर्शन!'; }
+  else if (pct >= 40) { emoji = '📚'; title = 'और मेहनत करें!'; }
+  else { emoji = '💪'; title = 'हार मत मानो!'; }
+
+  document.getElementById('res-emoji').textContent = emoji;
+  document.getElementById('res-title').textContent = title;
+}
+
+function restartQuiz() {
+  currentQ = 0;
+  userAnswers = new Array(questions.length).fill(-1);
+  secondsLeft = 38 * 60;
+  document.getElementById('quiz-area').style.display = 'block';
+  document.getElementById('action-bar').style.display = 'flex';
+  document.getElementById('result-screen').classList.remove('show');
+  initPalette();
+  loadQuestion();
+  startTimer();
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    secondsLeft--;
+    const m = Math.floor(secondsLeft / 60);
+    const s = secondsLeft % 60;
+    document.getElementById('timer').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    if (secondsLeft <= 300) document.getElementById('timer').style.color = '#ff5722';
+    if (secondsLeft <= 0) {
+      clearInterval(timerInterval);
+      showResult();
+    }
+  }, 1000);
+}
+
+// INIT
+initPalette();
+loadQuestion();
+startTimer();
+</script>
+</body>
+</html>
